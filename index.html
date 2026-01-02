@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELLE | Luxury Curated Collections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Crimson+Text:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <ul id="category-list">
+            <li class="cat-item active" data-category="all">ALL COLLECTION</li>
+            <li class="cat-item" data-category="electronics">ELECTRONICS</li>
+            <li class="cat-item" data-category="jewelery">JEWELRY</li>
+            <li class="cat-item" data-category="men's clothing">MEN'S</li>
+            <li class="cat-item" data-category="women's clothing">WOMEN'S</li>
+        </ul>
+    </div>
+     <div id="result-count" class="result-count" aria-live="polite"></div>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo">AURELLE</div>
+            <div class="logo-subtitle">LUXURY ESSENTIALS</div>
+        </div>
+        <div class="nav-controls">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search our collection...">
+            </div>
+                <div class="sort-box">
+                    <label for="sort-select" class="sr-only">Sort products</label>
+                    <select id="sort-select" aria-label="Sort products">
+                        <option value="default">Featured</option>
+                        <option value="price-asc">Price: Low → High</option>
+                        <option value="price-desc">Price: High → Low</option>
+                        <option value="rating-desc">Top Rated</option>
+                        <option value="alpha">Alphabetical</option>
+                    </select>
+                </div>
+            <div class="cart-trigger" id="cart-btn" role="button" aria-haspopup="dialog" aria-controls="cart-drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cart-icon">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span>BAG</span>
+                <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-accent-ornament hero-ornament-1"></div>
+        <div class="hero-accent-ornament hero-ornament-2"></div>
+        <div class="hero-accent-line"></div>
+        <div class="hero-content">
+            <div class="hero-badge">CURATED FOR YOU</div>
+            <h1>Timeless Elegance</h1>
+            <p>Discover Exquisite Collections Handpicked For The Discerning Taste</p>
+            <button class="hero-cta" onclick="document.querySelector('.product-grid').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+        </div>
+    </header>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Back-to-top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+    <section class="main-container">
+        <aside class="sidebar">
+            <div class="sticky-sidebar">
+                <div class="sidebar-header">FILTERS & REFINEMENTS</div>
+                
+                <div class="filter-section">
+                    <h3>PRICE RANGE</h3>
+                <label for="price-range" class="sr-only">Maximum price filter</label>
+                <input type="range" id="price-range" min="0" max="1000" value="1000" title="Set maximum price" aria-label="Set maximum price">
+                <div class="price-display">
+                    <span>$0</span>
+                    <span id="price-val">$1000</span>
+                </div>
+                </div>
+
+                <div class="filter-divider"></div>
+
+                <div class="filter-section">
+                    <h4>BRAND</h4>
+                <label for="brand-select" class="sr-only">Filter by brand</label>
+                <select id="brand-select" title="Filter by brand" aria-label="Filter by brand">
+                    <option value="all">All Brands</option>
+                </select>
+                </div>
+
+                <div class="filter-divider"></div>
+
+                <div class="filter-section">
+                    <h4>RATING</h4>
+                <label for="rating-select" class="sr-only">Filter by minimum rating</label>
+                <select id="rating-select" title="Filter by minimum rating" aria-label="Filter by minimum rating">
+                    <option value="0">Any Rating</option>
+                    <option value="1">1 ★ & up</option>
+                    <option value="2">2 ★ & up</option>
+                    <option value="3">3 ★ & up</option>
+                    <option value="4">4 ★ & up</option>
+                </select>
+                </div>
+
+                <div class="filter-divider"></div>
+
+                <div class="filter-section">
+                    <h4>COLOR</h4>
+                <div id="color-filters" class="color-filters">
+                    <!-- color swatches appended here -->
+                                </div>
+                </div>
+            </div>
+        </aside>
+
+        <main id="product-grid" class="product-grid">
+            <div class="loader">Refining collection...</div>
+        </main>
+       
+    </section>
+
+        <div id="pagination" class="pagination" aria-label="Product pages"></div>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <div class="footer-logo">AURELLE</div>
+                        <p class="footer-tagline">Curated Luxury for Modern Living</p>
+                    </div>
+                    <div class="footer-links">
+                        <h5>SHOP</h5>
+                        <a href="#">New Arrivals</a>
+                        <a href="#">Best Sellers</a>
+                        <a href="#">Collections</a>
+                        <a href="#">Sale</a>
+                    </div>
+                    <div class="footer-links">
+                        <h5>SUPPORT</h5>
+                        <a href="#">About</a>
+                        <a href="#">Shipping</a>
+                        <a href="#">Returns</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-links">
+                        <h5>SOCIAL</h5>
+                        <a href="#" class="social" aria-label="Instagram">Instagram</a>
+                        <a href="#" class="social" aria-label="Twitter">Twitter</a>
+                        <a href="#" class="social" aria-label="Facebook">Facebook</a>
+                        <a href="#" class="social" aria-label="Pinterest">Pinterest</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; <span id="year"></span> AURELLE. All rights reserved.</p>
+                    <p>Crafted with precision for the discerning taste.</p>
+                </div>
+                </div>
+        </footer>
+
+    <!-- Cart drawer -->
+    <div id="cart-drawer" class="cart-drawer hidden" role="dialog" aria-label="Shopping cart" aria-modal="false" tabindex="-1">
+        <div class="cart-header">
+            <h3>YOUR BAG</h3>
+            <button id="close-cart" class="close-cart" aria-label="Close cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- cart items injected here -->
+        </div>
+            <div class="cart-footer">
+            <div class="cart-total">SUBTOTAL: $<span id="cart-total">0.00</span></div>
+            <button id="checkout-btn" class="checkout-btn" aria-haspopup="dialog">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Product details modal -->
+    <div id="details-modal" class="details-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-card" id="modal-card" tabindex="0">
+            <button class="modal-close" id="modal-close" aria-label="Close product details">×</button>
+            <div class="modal-body">
+                <div class="modal-image"><img id="modal-img" src="" alt=""></div>
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-desc"></p>
+                    <div class="modal-meta">
+                        <div class="modal-price">$<span id="modal-price">0.00</span></div>
+                        <div class="modal-rating" id="modal-rating"></div>
+                    </div>
+                    <div class="variant-row">
+                        <label for="modal-color">Color</label>
+                        <div id="modal-color" class="modal-color"></div>
+                        <label for="modal-size">Size</label>
+                        <select id="modal-size" title="Select product size" aria-label="Select product size"></select>
+                        <label for="modal-qty">Quantity</label>
+                        <input id="modal-qty" type="number" value="1" min="1" class="modal-qty-input" title="Enter quantity" aria-label="Enter quantity">
+                    </div>
+                    <div class="modal-actions">
+                        <button id="modal-add" class="add-btn">Add to Bag</button>
+                        <button id="modal-check" class="checkout-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout modal (mock) -->
+    <div id="checkout-modal" class="checkout-modal hidden" role="dialog" aria-modal="true" aria-label="Checkout">
+        <div class="checkout-overlay" id="checkout-overlay"></div>
+        <div class="checkout-card" id="checkout-card" tabindex="0">
+            <button id="checkout-close" class="modal-close" aria-label="Close checkout">×</button>
+            <div class="checkout-body">
+                <h2>ORDER SUMMARY</h2>
+                <div id="checkout-summary" class="checkout-summary"></div>
+                <form id="checkout-form" class="checkout-form">
+                    <label class="sr-only" for="co-name">Full name</label>
+                    <input id="co-name" name="name" placeholder="Full name" required>
+                                        <input id="co-name" name="name" placeholder="Full Name" required>
+                    <label class="sr-only" for="co-email">Email</label>
+                    <input id="co-email" name="email" type="email" placeholder="Email" required>
+                                        <input id="co-email" name="email" type="email" placeholder="Email Address" required>
+                    <label class="sr-only" for="co-address">Address</label>
+                    <input id="co-address" name="address" placeholder="Shipping address" required>
+                                        <input id="co-address" name="address" placeholder="Shipping Address" required>
+                    <div class="checkout-actions">
+                        <button type="button" id="place-order-btn" class="checkout-btn">PLACE ORDER</button>
+                        <button type="button" id="checkout-cancel" class="details-btn">CANCEL</button>
+                    </div>
+                </form>
+                <div id="checkout-result" class="checkout-result" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
